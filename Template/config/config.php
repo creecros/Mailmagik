@@ -1,5 +1,8 @@
 <fieldset class="mm-server-setup">
     <legend><?= t('Mailmagik') ?></legend>
+    <?php if (!extension_loaded('imap')): ?>
+        <p class="alert alert-error"><?= t('Enable the PHP IMAP extension to fetch mail and list mailbox folders.') ?></p>
+    <?php endif ?>
     <?= $this->form->label(t('Email address'), 'mailmagik_address') ?>
     <?= $this->form->email('mailmagik_address', $values, $errors, array('placeholder="me@somewhere.tld"')) ?>
     <p class="form-help"><?= t('Address of Mailmagik mailbox. If not set, the Username below is taken.') ?></p>
