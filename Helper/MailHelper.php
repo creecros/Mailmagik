@@ -105,9 +105,11 @@ class MailHelper extends Base
         if ($method == 1) {
             foreach ($email->to as $to) {
                 if ($i === 0 && $to != null) {
-                    (strpos($to, $prefix) == 0)
-                    ? $id = trim(str_replace($prefix, '', $to), ' ')
-                    : $id = null;
+                    // Outlook can wrap the recipient display name in quotes.
+                    $to = trim($to, " \"'");
+                    if (strpos($to, $prefix) === 0) {
+                        $id = trim(substr($to, strlen($prefix)));
+                    }
                 }
                 $i++;
             }
