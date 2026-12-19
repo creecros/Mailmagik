@@ -18,6 +18,10 @@ class MailHelper extends Base
      */
     public function login()
     {
+        if (!extension_loaded('imap')) {
+            return false;
+        }
+
         $server = $this->configModel->get('mailmagik_server', '');
         $port = $this->configModel->get('mailmagik_port', '');
         $proto = $this->configModel->get('mailmagik_proto', '');
