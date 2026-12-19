@@ -113,14 +113,12 @@ class MailHelper extends Base
                 }
                 $i++;
             }
-        } else {
-                if ($email->subject != null) {
-                    preg_match('/'.$prefix.'(.*?)]/', $email->subject, $match);
-                    ($match[1] > 0 && $match[1] != null)
-                    ? $id = $match[1]
-                    : $id = null;
-                    $email->subject = str_replace('['.$prefix . $match[1] . ']', '', $email->subject);
-                }
+        } elseif ($email->subject != null) {
+            $pattern = '/\[' . preg_quote($prefix, '/') . '[ \t]*(0*[1-9][0-9]*)[ \t]*\]/';
+            if (preg_match($pattern, $email->subject, $match)) {
+                $id = $match[1];
+                $email->subject = str_replace($match[0], '', $email->subject);
+            }
         }
 
         return $id;
